@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARNIX OPERATOR</title>
+
+<style>
+:root {
+    --blue: #1769e0;
+    --dark: #12376c;
+    --bg: #f3f7ff;
+    --white: #ffffff;
+    --text: #243b5c;
+    --muted: #8290a5;
+    --border: #e5ebf4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.hidden {
+    display: none !important;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-name {
+    font-size: clamp(42px, 8vw, 65px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -5px;
+    color: var(--blue);
+}
+
+.logo-operator {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin-top: 5px;
+}
+
+/* ACCESSO */
+
+.auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 10px 40px #17345e12;
+}
+
+.tabs {
+    display: flex;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    border: 0;
+    padding: 12px;
+    background: transparent;
+    border-radius: 9px;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tabs button.active {
+    background: white;
+    color: var(--blue);
+    box-shadow: 0 2px 8px #0000000c;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: white;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--blue);
+}
+
+.primary {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.primary:hover {
+    background: #1056bd;
+}
+
+.small-text {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 17px;
+}
+
+/* DASHBOARD */
+
+header {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo .logo-name {
+    font-size: 32px;
+    letter-spacing: -2px;
+}
+
+.header-logo .logo-operator {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 23px;
+}
+
+.logout {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.dashboard {
+    max-width: 1600px;
+    margin: auto;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 280px minmax(300px, 1fr) 280px;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-top: 10px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.count {
+    background: var(--bg);
+    padding: 15px;
+    border-radius: 11px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.count strong {
+    color: var(--blue);
+    font-size: 24px;
+}
+
+.movement {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.movement small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.main-panel {
+    min-height: 500px;
+    padding: 28px;
+}
+
+.main-panel h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin: 27px 0;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+}
+
+.search button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    padding: 0 25px;
+    border-radius: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty {
+    border: 1px dashed #cbd8e9;
+    border-radius: 14px;
+    padding: 40px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: #eaf2ff;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.profile-row {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-row small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.profile-row strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.tag {
+    display: inline-block;
+    background: #eaf2ff;
+    color: var(--blue);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+@media(max-width: 1050px) {
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .main-panel {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}
+
+@media(max-width: 650px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .main-panel {
+        grid-column: auto;
+    }
+
+    header {
+        padding: 0 14px;
+    }
+
+    .header-logo .logo-name {
+        font-size: 25px;
+    }
+
+    .search {
+        flex-direction: column;
+    }
+
+    .search button {
+        padding: 14px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCESSO -->
+
+<section id="auth" class="auth">
+
+<div class="auth-card">
+
+<div class="logo">
+    <div class="logo-name">LEARNIX</div>
+    <div class="logo-operator">OPERATOR</div>
+</div>
+
+<div class="tabs">
+    <button id="loginTab" class="active"
+    onclick="showMode('login')">Accedi</button>
+
+    <button id="registerTab"
+    onclick="showMode('register')">Registrati</button>
+</div>
+
+<!-- LOGIN -->
+
+<form id="loginForm">
+
+<div class="field">
+    <label>ID Operatore</label>
+    <input id="loginId" placeholder="Inserisci il tuo ID Operatore"
+    required>
+</div>
+
+<div class="field">
+    <label>Password</label>
+    <input id="loginPassword" type="password"
+    placeholder="Inserisci la password" required>
+</div>
+
+<button class="primary" type="submit">Accedi</button>
+
+<p class="small-text">
+Accedi utilizzando il tuo ID Operatore personale.
+</p>
+
+</form>
+
+<!-- REGISTRAZIONE -->
+
+<form id="registerForm" class="hidden">
+
+<div class="field">
+    <label>Nome</label>
+    <input id="regName" required placeholder="Nome">
+</div>
+
+<div class="field">
+    <label>Cognome</label>
+    <input id="regSurname" required placeholder="Cognome">
+</div>
+
+<div class="field">
+    <label>Email</label>
+    <input id="regEmail" type="email" required placeholder="Email">
+</div>
+
+<div class="field">
+    <label>Regione</label>
+    <select id="regRegion" required>
+        <option value="">Seleziona la regione</option>
+        <option>Abruzzo</option>
+        <option>Basilicata</option>
+        <option>Calabria</option>
+        <option>Campania</option>
+        <option>Emilia-Romagna</option>
+        <option>Friuli-Venezia Giulia</option>
+        <option>Lazio</option>
+        <option>Liguria</option>
+        <option>Lombardia</option>
+        <option>Marche</option>
+        <option>Molise</option>
+        <option>Piemonte</option>
+        <option>Puglia</option>
+        <option>Sardegna</option>
+        <option>Sicilia</option>
+        <option>Toscana</option>
+        <option>Trentino-Alto Adige</option>
+        <option>Umbria</option>
+        <option>Valle d'Aosta</option>
+        <option>Veneto</option>
+    </select>
+</div>
+
+<div class="field">
+    <label>Password</label>
+    <input id="regPassword" type="password"
+    required minlength="8" placeholder="Crea una password">
+</div>
+
+<div class="field">
+    <label>Conferma password</label>
+    <input id="regPassword2" type="password"
+    required placeholder="Ripeti la password">
+</div>
+
+<button class="primary" type="submit">
+Crea account operatore
+</button>
+
+<p class="small-text">
+Al termine della registrazione verrà generato
+automaticamente il tuo ID Operatore.
+</p>
+
+</form>
+
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="app" class="hidden">
+
+<header>
+
+<div class="header-logo">
+    <div class="logo-name">LEARNIX</div>
+    <div class="logo-operator">OPERATOR</div>
+</div>
+
+<button class="logout" onclick="logout()">Esci</button>
+
+</header>
+
+<div class="dashboard">
+
+<!-- MOVIMENTI -->
+
+<aside class="panel">
+
+<div class="eyebrow">Attività personale</div>
+
+<h2>I tuoi movimenti</h2>
+
+<p class="description">
+Cronologia delle operazioni effettuate.
+</p>
+
+<div class="count">
+    <span>Clienti gestiti</span>
+    <strong id="clientCount">0</strong>
+</div>
+
+<div id="movements">
+    <div class="empty">
+        Non ci sono ancora movimenti.
+    </div>
+</div>
+
+</aside>
+
+<!-- RICERCA -->
+
+<main class="panel main-panel">
+
+<div class="eyebrow">Gestione utenti</div>
+
+<h1>Cerca un utente</h1>
+
+<p class="description">
+Inserisci l'indirizzo email dell'account LEARNIX
+che desideri consultare.
+</p>
+
+<div class="search">
+
+<input id="userSearch" type="email"
+placeholder="nome@email.it">
+
+<button onclick="searchUser()">Cerca</button>
+
+</div>
+
+<div id="searchResult" class="empty">
+La scheda dell'utente apparirà qui dopo la ricerca.
+</div>
+
+</main>
+
+<!-- PROFILO -->
+
+<aside class="panel">
+
+<div class="eyebrow">Il tuo account</div>
+
+<div class="profile-head">
+
+<div class="avatar" id="avatar">OP</div>
+
+<div>
+    <h2 id="profileName">Operatore</h2>
+    <p class="description">Profilo operatore</p>
+</div>
+
+</div>
+
+<div class="profile-row">
+    <small>Nome e cognome</small>
+    <strong id="profileFullName">—</strong>
+</div>
+
+<div class="profile-row">
+    <small>ID Operatore</small>
+    <strong id="profileId">—</strong>
+</div>
+
+<div class="profile-row">
+    <small>Regione</small>
+    <strong id="profileRegion">—</strong>
+</div>
+
+<div class="profile-row">
+    <small>Email</small>
+    <strong id="profileEmail">—</strong>
+</div>
+
+<span class="tag">OPERATORE</span>
+
+</aside>
+
+</div>
+</section>
+
+<script>
+
+// CAMBIO LOGIN / REGISTRAZIONE
+
+function showMode(mode) {
+
+    const login = mode === "login";
+
+    document.getElementById("loginForm")
+        .classList.toggle("hidden", !login);
+
+    document.getElementById("registerForm")
+        .classList.toggle("hidden", login);
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", login);
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", !login);
+}
+
+// LOGIN
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    alert("Accesso non ancora attivo. Occorre collegare il sistema di autenticazione sicuro.");
+
+});
+
+// REGISTRAZIONE
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const password =
+        document.getElementById("regPassword").value;
+
+    const confirm =
+        document.getElementById("regPassword2").value;
+
+    if(password !== confirm) {
+        alert("Le password non coincidono.");
+        return;
+    }
+
+    alert("Registrazione non ancora attiva. Occorre collegare il backend sicuro.");
+
+});
+
+// RICERCA UTENTI
+
+function searchUser() {
+
+    const email =
+        document.getElementById("userSearch").value.trim();
+
+    if(!email) {
+        alert("Inserisci un indirizzo email.");
+        return;
+    }
+
+    alert("La ricerca sarà attivata tramite il backend LEARNIX.");
+
+}
+
+// USCITA
+
+function logout() {
+
+    document.getElementById("app")
+        .classList.add("hidden");
+
+    document.getElementById("auth")
+        .classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
