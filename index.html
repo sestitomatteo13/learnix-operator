@@ -4,16 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEARNIX OPERATOR</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--blue:#1769e0;--blue2:#0e55c4;--ink:#17345e;--muted:#71819a;--bg:#f3f7ff;--line:#e4ebf5;--white:#fff;--red:#d94b55;--green:#16845b}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:28px}.auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 55px #183d7010}.brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.brand img{width:min(100%,340px);height:auto}.brand-tag{font-size:12px;letter-spacing:5px;font-weight:800;color:var(--blue);margin-top:7px}.tabs{display:flex;background:#f0f5fd;padding:5px;border-radius:12px;margin:20px 0}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;color:var(--muted);font-weight:700}.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #153d7012}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select,.searchbox input{width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}.primary{width:100%;border:0;border-radius:11px;padding:14px;background:var(--blue);color:white;font-weight:800;margin-top:12px}.primary:hover{background:var(--blue2)}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}.notice{font-size:13px;padding:11px 12px;border-radius:10px;background:#fff7e8;color:#8b5a08;margin-top:14px;line-height:1.45}
-.app{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbrand{display:flex;align-items:center;gap:12px}.topbrand img{width:185px}.topbrand span{font-size:10px;letter-spacing:3px;color:var(--blue);font-weight:900;margin-left:-7px;margin-top:25px}.top-actions{display:flex;align-items:center;gap:12px}.status{font-size:12px;color:var(--green);font-weight:700}.logout{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:700}.layout{display:grid;grid-template-columns:280px minmax(320px,1fr) 280px;gap:20px;padding:22px;max-width:1600px;margin:auto}.panel,.main-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 22px #183d7007}.panel h2,.main-panel h1{margin:0 0 7px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--blue);font-weight:800}.sub{font-size:13px;color:var(--muted);line-height:1.5}.movement-list{margin-top:20px;display:grid;gap:13px}.movement{border-bottom:1px solid var(--line);padding-bottom:12px}.movement strong{display:block;font-size:13px}.movement small{color:var(--muted);font-size:11px}.count{display:flex;justify-content:space-between;align-items:center;background:#f3f7ff;padding:13px;border-radius:12px;margin-top:18px}.count b{font-size:22px;color:var(--blue)}.main-panel{padding:28px;min-height:520px}.main-panel h1{font-size:25px}.searchbox{display:flex;gap:10px;margin:25px 0 18px}.searchbox input{flex:1}.searchbox button{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:0 22px;font-weight:800}.empty{border:1px dashed #cbd8e9;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);font-size:14px}.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.avatar{width:44px;height:44px;border-radius:14px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-weight:900}.profile-row{padding:12px 0;border-bottom:1px solid var(--line)}.profile-row small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.profile-row strong{font-size:13px;overflow-wrap:anywhere}.tag{display:inline-block;background:#eaf2ff;color:var(--blue);font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;margin-top:14px}.result-card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.result-grid div{background:#f7f9fd;padding:11px;border-radius:10px}.result-grid small{display:block;color:var(--muted);font-size:11px}.result-grid strong{font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.actions button{border:1px solid var(--line);background:#fff;padding:10px 12px;border-radius:9px;font-size:12px;font-weight:800;color:var(--ink)}.actions .danger{color:var(--red);border-color:#f1d5d8}.actions .safe{color:var(--green);border-color:#cfe9df}.footnote{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}
-@media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.main-panel{grid-column:1/-1;grid-row:1}.left-panel{grid-column:1}.right-panel{grid-column:2}}
-@media(max-width:650px){.topbar{padding:0 15px}.topbrand img{width:145px}.layout{grid-template-columns:1fr;padding:12px}.main-panel,.left-panel,.right-panel{grid-column:1;grid-row:auto}.main-panel{padding:20px}.searchbox{flex-direction:column}.searchbox button{padding:13px}.auth-card{padding:25px 20px}}
-</style></head><body>
-    <section id="auth" class="auth-wrap">
+:root{--blue:#1769e0;--blue2:#0e55c4;--ink:#17345e;--muted:#71819a;--bg:#f3f7ff;--line:#e4ebf5;--red:#d94b55;--green:#16845b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:28px}
+.auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 55px #183d7010}
+.brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
+.brand-tag{font-size:12px;letter-spacing:5px;font-weight:800;color:var(--blue);margin-top:7px}
+.tabs{display:flex;background:#f0f5fd;padding:5px;border-radius:12px;margin:20px 0}
+.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;color:var(--muted);font-weight:700}
+.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #153d7012}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.searchbox input{width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}
+.primary{width:100%;border:0;border-radius:11px;padding:14px;background:var(--blue);color:white;font-weight:800;margin-top:12px}
+.primary:hover{background:var(--blue2)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+.notice{font-size:13px;padding:11px 12px;border-radius:10px;background:#fff7e8;color:#8b5a08;margin-top:14px;line-height:1.45}
+.message{font-size:13px;padding:12px;border-radius:10px;margin-top:14px;display:none;line-height:1.5}
+.message.error{display:block;background:#fff0f0;color:#a52c35}
+.message.success{display:block;background:#eaf8f1;color:#176b49}
+.app{min-height:100vh}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbrand{display:flex;align-items:center;gap:12px}
+.topbrand span{font-size:10px;letter-spacing:3px;color:var(--blue);font-weight:900;margin-top:5px}
+.top-actions{display:flex;align-items:center;gap:12px}
+.status{font-size:12px;color:var(--green);font-weight:700}
+.logout{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:700}
+.layout{display:grid;grid-template-columns:280px minmax(320px,1fr) 280px;gap:20px;padding:22px;max-width:1600px;margin:auto}
+.panel,.main-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 22px #183d7007}
+.panel h2,.main-panel h1{margin:0 0 7px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--blue);font-weight:800}
+.sub{font-size:13px;color:var(--muted);line-height:1.5}
+.movement-list{margin-top:20px;display:grid;gap:13px}
+.movement{border-bottom:1px solid var(--line);padding-bottom:12px}
+.movement strong{display:block;font-size:13px}
+.movement small{color:var(--muted);font-size:11px}
+.count{display:flex;justify-content:space-between;align-items:center;background:#f3f7ff;padding:13px;border-radius:12px;margin-top:18px}
+.count b{font-size:22px;color:var(--blue)}
+.main-panel{padding:28px;min-height:520px}
+.main-panel h1{font-size:25px}
+.searchbox{display:flex;gap:10px;margin:25px 0 18px}
+.searchbox input{flex:1}
+.searchbox button{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:0 22px;font-weight:800}
+.empty{border:1px dashed #cbd8e9;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);font-size:14px}
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{width:44px;height:44px;border-radius:14px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-weight:900}
+.profile-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.profile-row small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.profile-row strong{font-size:13px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#eaf2ff;color:var(--blue);font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;margin-top:14px}
+.footnote{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}
+@media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.main-panel{grid-column:1/-1;grid-row:1}}
+@media(max-width:650px){.topbar{padding:0 15px}.layout{grid-template-columns:1fr;padding:12px}.main-panel{grid-column:1;grid-row:auto;padding:20px}.searchbox{flex-direction:column}.searchbox button{padding:13px}.auth-card{padding:25px 20px}}
+</style>
+</head>
+
+<body>
+
+<section id="auth" class="auth-wrap">
 <div class="auth-card">
+
 <div class="brand">
 <h1 style="color:#1769e0;letter-spacing:3px;margin:0">LEARNIX</h1>
 <div class="brand-tag">OPERATOR</div>
@@ -26,12 +85,12 @@
 
 <form id="loginForm">
 <div class="field">
-<label for="loginId">ID Operatore</label>
-<input id="loginId" autocomplete="username" placeholder="Es. LNX-OP-000001" required>
+<label>Email operatore</label>
+<input id="loginEmail" type="email" required autocomplete="username">
 </div>
 <div class="field">
-<label for="loginPassword">Password</label>
-<input id="loginPassword" type="password" autocomplete="current-password" placeholder="La tua password" required>
+<label>Password</label>
+<input id="loginPassword" type="password" required autocomplete="current-password">
 </div>
 <button class="primary" type="submit">Accedi</button>
 </form>
@@ -41,60 +100,109 @@
 <label>Nome</label>
 <input id="regName" required autocomplete="given-name">
 </div>
+
 <div class="field">
 <label>Cognome</label>
 <input id="regSurname" required autocomplete="family-name">
 </div>
+
 <div class="field">
 <label>Email</label>
 <input id="regEmail" type="email" required autocomplete="email">
 </div>
+
 <div class="field">
-<label for="regCountry">Paese</label>
+<label>Paese</label>
 <select id="regCountry" required>
 <option value="">Seleziona il Paese</option>
-<option>Italia</option><option>Albania</option><option>Algeria</option>
-<option>Andorra</option><option>Angola</option><option>Arabia Saudita</option>
-<option>Argentina</option><option>Armenia</option><option>Australia</option>
-<option>Austria</option><option>Bahamas</option><option>Belgio</option>
-<option>Brasile</option><option>Bulgaria</option><option>Canada</option>
-<option>Cile</option><option>Cina</option><option>Cipro</option>
-<option>Colombia</option><option>Corea del Sud</option><option>Croazia</option>
-<option>Danimarca</option><option>Egitto</option><option>Emirati Arabi Uniti</option>
-<option>Estonia</option><option>Filippine</option><option>Finlandia</option>
-<option>Francia</option><option>Germania</option><option>Giappone</option>
-<option>Grecia</option><option>India</option><option>Indonesia</option>
-<option>Irlanda</option><option>Islanda</option><option>Israele</option>
-<option>Lettonia</option><option>Lituania</option><option>Lussemburgo</option>
-<option>Marocco</option><option>Messico</option><option>Norvegia</option>
-<option>Nuova Zelanda</option><option>Paesi Bassi</option><option>Pakistan</option>
-<option>Polonia</option><option>Portogallo</option><option>Regno Unito</option>
-<option>Repubblica Ceca</option><option>Romania</option><option>Russia</option>
-<option>Serbia</option><option>Singapore</option><option>Slovacchia</option>
-<option>Slovenia</option><option>Spagna</option><option>Stati Uniti</option>
-<option>Sudafrica</option><option>Svezia</option><option>Svizzera</option>
-<option>Thailandia</option><option>Turchia</option><option>Ucraina</option>
-<option>Ungheria</option><option>Uruguay</option><option>Venezuela</option>
+<option>Italia</option>
+<option>Albania</option>
+<option>Algeria</option>
+<option>Andorra</option>
+<option>Angola</option>
+<option>Arabia Saudita</option>
+<option>Argentina</option>
+<option>Armenia</option>
+<option>Australia</option>
+<option>Austria</option>
+<option>Belgio</option>
+<option>Brasile</option>
+<option>Bulgaria</option>
+<option>Canada</option>
+<option>Cile</option>
+<option>Cina</option>
+<option>Cipro</option>
+<option>Colombia</option>
+<option>Croazia</option>
+<option>Danimarca</option>
+<option>Egitto</option>
+<option>Finlandia</option>
+<option>Francia</option>
+<option>Germania</option>
+<option>Giappone</option>
+<option>Grecia</option>
+<option>India</option>
+<option>Indonesia</option>
+<option>Irlanda</option>
+<option>Islanda</option>
+<option>Israele</option>
+<option>Marocco</option>
+<option>Messico</option>
+<option>Norvegia</option>
+<option>Nuova Zelanda</option>
+<option>Paesi Bassi</option>
+<option>Pakistan</option>
+<option>Polonia</option>
+<option>Portogallo</option>
+<option>Regno Unito</option>
+<option>Repubblica Ceca</option>
+<option>Romania</option>
+<option>Russia</option>
+<option>Serbia</option>
+<option>Singapore</option>
+<option>Slovacchia</option>
+<option>Slovenia</option>
+<option>Spagna</option>
+<option>Stati Uniti</option>
+<option>Sudafrica</option>
+<option>Svezia</option>
+<option>Svizzera</option>
+<option>Thailandia</option>
+<option>Turchia</option>
+<option>Ucraina</option>
+<option>Ungheria</option>
+<option>Uruguay</option>
+<option>Venezuela</option>
 <option>Vietnam</option>
 </select>
 </div>
+
 <div class="field">
 <label>Password</label>
 <input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
 </div>
+
 <div class="field">
 <label>Conferma password</label>
 <input id="regPassword2" type="password" minlength="8" required autocomplete="new-password">
 </div>
+
 <button class="primary" type="submit">Crea account operatore</button>
 </form>
 
-<div class="notice">Questa è la struttura grafica iniziale. Registrazione, accesso e operazioni sugli account verranno attivati collegando il servizio sicuro del progetto.</div>
-<p class="hint">L'ID Operatore verrà assegnato automaticamente dopo la registrazione. Conservalo: servirà per ogni accesso.</p>
+<div id="message" class="message"></div>
+
+<div class="notice">
+Gli account operatore devono essere approvati prima di poter accedere alla dashboard.
+</div>
+
+<p class="hint">L'ID Operatore viene assegnato automaticamente dopo la registrazione.</p>
+
 </div>
 </section>
 
 <section id="app" class="app hidden">
+
 <header class="topbar">
 <div class="topbrand">
 <strong style="color:#1769e0;letter-spacing:2px">LEARNIX</strong>
@@ -107,15 +215,18 @@
 </header>
 
 <div class="layout">
-<aside class="panel left-panel">
+
+<aside class="panel">
 <div class="eyebrow">Attività personale</div>
 <h2>I tuoi movimenti</h2>
 <p class="sub">Cronologia delle operazioni effettuate.</p>
+
 <div class="count">
 <span class="sub">Clienti gestiti</span>
 <b id="clientCount">0</b>
 </div>
-<div id="movements" class="movement-list">
+
+<div class="movement-list" id="movements">
 <div class="empty">Non ci sono ancora movimenti.</div>
 </div>
 </aside>
@@ -123,17 +234,20 @@
 <main class="main-panel">
 <div class="eyebrow">Gestione LEARNIX</div>
 <h1>Ricerca utente</h1>
-<p class="sub">Inserisci l'indirizzo email dell'utente LEARNIX che desideri cercare.</p>
+<p class="sub">La ricerca degli utenti verrà attivata con il backend amministrativo.</p>
+
 <div class="searchbox">
 <input id="userEmail" type="email" placeholder="Email dell'utente LEARNIX">
 <button id="searchBtn">Cerca</button>
 </div>
+
 <div id="searchResult" class="empty">
-Inserisci un indirizzo email per visualizzare i dati dell'utente.
+La gestione degli account non è ancora attiva.
 </div>
 </main>
 
-<aside class="panel right-panel">
+<aside class="panel">
+
 <div class="profile-head">
 <div class="avatar" id="avatar">OP</div>
 <div>
@@ -141,72 +255,218 @@ Inserisci un indirizzo email per visualizzare i dati dell'utente.
 <strong id="profileName">Operatore</strong>
 </div>
 </div>
+
 <div class="profile-row">
 <small>Nome</small>
 <strong id="profileFirstName">—</strong>
 </div>
+
 <div class="profile-row">
 <small>Cognome</small>
 <strong id="profileLastName">—</strong>
 </div>
+
 <div class="profile-row">
 <small>ID Operatore</small>
 <strong id="profileId">—</strong>
 </div>
+
 <div class="profile-row">
 <small>Paese</small>
 <strong id="profileCountry">—</strong>
 </div>
+
 <span class="tag">Operatore LEARNIX</span>
-<p class="footnote">Il profilo mostra le informazioni dell'operatore attualmente collegato.</p>
+<p class="footnote">Profilo collegato al database riservato agli operatori.</p>
+
 </aside>
+
 </div>
 </section>
 
 <script>
+const SUPABASE_URL = 'https://ocdlcalymeepaduvqzqa.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_9W-vHEvKivhdwU6qoyqIKA_n3ny8PoZ';
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const $ = id => document.getElementById(id);
 
 function showMode(mode) {
   const login = mode === 'login';
+
   $('loginForm').classList.toggle('hidden', !login);
   $('registerForm').classList.toggle('hidden', login);
+
   $('loginTab').classList.toggle('active', login);
   $('registerTab').classList.toggle('active', !login);
+
+  clearMessage();
 }
 
-$('registerForm').addEventListener('submit', event => {
-  event.preventDefault();
+function showMessage(text, type) {
+  const box = $('message');
+  box.textContent = text;
+  box.className = 'message ' + type;
+}
 
-  if ($('regPassword').value !== $('regPassword2').value) {
-    alert('Le password non coincidono.');
+function clearMessage() {
+  $('message').textContent = '';
+  $('message').className = 'message';
+}
+
+async function registerOperator(event) {
+  event.preventDefault();
+  clearMessage();
+
+  const firstName = $('regName').value.trim();
+  const lastName = $('regSurname').value.trim();
+  const email = $('regEmail').value.trim();
+  const country = $('regCountry').value;
+  const password = $('regPassword').value;
+  const password2 = $('regPassword2').value;
+
+  if (password !== password2) {
+    showMessage('Le password non coincidono.', 'error');
     return;
   }
 
-  alert('La registrazione non è ancora attiva. È necessario collegare il backend sicuro.');
-});
+  if (password.length < 8) {
+    showMessage('La password deve contenere almeno 8 caratteri.', 'error');
+    return;
+  }
 
-$('loginForm').addEventListener('submit', event => {
+  const button = $('registerForm').querySelector('button');
+  button.disabled = true;
+  button.textContent = 'Registrazione in corso...';
+
+  try {
+    const { data, error } = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          account_type: 'operator',
+          first_name: firstName,
+          last_name: lastName,
+          country: country
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.user) {
+      showMessage(
+        'Registrazione inviata! Controlla la tua email per confermare l’account. Dopo la conferma dovrai attendere l’approvazione di un amministratore.',
+        'success'
+      );
+
+      $('registerForm').reset();
+    }
+
+  } catch (error) {
+    showMessage('Errore: ' + error.message, 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Crea account operatore';
+  }
+}
+
+async function loginOperator(event) {
   event.preventDefault();
-  alert('L’accesso non è ancora attivo. È necessario collegare il backend sicuro.');
-});
+  clearMessage();
 
-$('logoutBtn').addEventListener('click', () => {
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+
+  const button = $('loginForm').querySelector('button');
+  button.disabled = true;
+  button.textContent = 'Accesso in corso...';
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await loadOperatorProfile(data.user);
+
+  } catch (error) {
+    await client.auth.signOut();
+    showMessage('Accesso non riuscito: ' + error.message, 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Accedi';
+  }
+}
+
+async function loadOperatorProfile(user) {
+  const { data, error } = await client
+    .from('operator_accounts')
+    .select('*')
+    .eq('id', user.id)
+    .single();
+
+  if (error || !data) {
+    await client.auth.signOut();
+    showMessage(
+      'Profilo operatore non trovato. Controlla la registrazione.',
+      'error'
+    );
+    return;
+  }
+
+  if (!data.approved) {
+    await client.auth.signOut();
+    showMessage(
+      'Il tuo account è in attesa di approvazione. Non puoi ancora accedere alla dashboard.',
+      'error'
+    );
+    return;
+  }
+
+  $('profileName').textContent = data.first_name + ' ' + data.last_name;
+  $('profileFirstName').textContent = data.first_name;
+  $('profileLastName').textContent = data.last_name;
+  $('profileId').textContent = data.operator_id;
+  $('profileCountry').textContent = data.country;
+
+  $('avatar').textContent =
+    (data.first_name.charAt(0) + data.last_name.charAt(0)).toUpperCase();
+
+  $('auth').classList.add('hidden');
+  $('app').classList.remove('hidden');
+}
+
+$('registerForm').addEventListener('submit', registerOperator);
+$('loginForm').addEventListener('submit', loginOperator);
+
+$('logoutBtn').addEventListener('click', async () => {
+  await client.auth.signOut();
   $('app').classList.add('hidden');
   $('auth').classList.remove('hidden');
   $('loginForm').reset();
+  clearMessage();
 });
 
 $('searchBtn').addEventListener('click', () => {
-  const email = $('userEmail').value.trim();
-
-  if (!email) {
-    alert('Inserisci l’email dell’utente.');
-    return;
-  }
-
   $('searchResult').textContent =
-    'La ricerca degli utenti sarà disponibile quando verrà collegato il backend sicuro.';
+    'La ricerca degli utenti sarà attivata dopo la configurazione del backend amministrativo.';
+});
+
+client.auth.onAuthStateChange(async (event, session) => {
+  if (event === 'SIGNED_IN' && session?.user) {
+    await loadOperatorProfile(session.user);
+  }
 });
 </script>
+
 </body>
 </html>
