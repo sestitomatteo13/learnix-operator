@@ -4,705 +4,209 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEARNIX OPERATOR</title>
-
 <style>
-:root {
-    --blue: #1769e0;
-    --dark: #12376c;
-    --bg: #f3f7ff;
-    --white: #ffffff;
-    --text: #243b5c;
-    --muted: #8290a5;
-    --border: #e5ebf4;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-}
-
-.hidden {
-    display: none !important;
-}
-
-button, input, select {
-    font: inherit;
-}
-
-/* LOGO */
-
-.logo {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.logo-name {
-    font-size: clamp(42px, 8vw, 65px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: -5px;
-    color: var(--blue);
-}
-
-.logo-operator {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 6px;
-    margin-top: 5px;
-}
-
-/* ACCESSO */
-
-.auth {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.auth-card {
-    background: white;
-    width: 100%;
-    max-width: 440px;
-    padding: 35px;
-    border-radius: 22px;
-    box-shadow: 0 10px 40px #17345e12;
-}
-
-.tabs {
-    display: flex;
-    background: var(--bg);
-    padding: 5px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
-
-.tabs button {
-    flex: 1;
-    border: 0;
-    padding: 12px;
-    background: transparent;
-    border-radius: 9px;
-    color: var(--muted);
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.tabs button.active {
-    background: white;
-    color: var(--blue);
-    box-shadow: 0 2px 8px #0000000c;
-}
-
-.field {
-    margin-bottom: 16px;
-}
-
-.field label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    outline: none;
-    background: white;
-}
-
-.field input:focus,
-.field select:focus {
-    border-color: var(--blue);
-}
-
-.primary {
-    width: 100%;
-    padding: 15px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--blue);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-.primary:hover {
-    background: #1056bd;
-}
-
-.small-text {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.5;
-    margin-top: 17px;
-}
-
-/* DASHBOARD */
-
-header {
-    height: 75px;
-    background: white;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 28px;
-}
-
-.header-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.header-logo .logo-name {
-    font-size: 32px;
-    letter-spacing: -2px;
-}
-
-.header-logo .logo-operator {
-    font-size: 9px;
-    letter-spacing: 3px;
-    margin-top: 23px;
-}
-
-.logout {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 10px 16px;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-.dashboard {
-    max-width: 1600px;
-    margin: auto;
-    padding: 22px;
-    display: grid;
-    grid-template-columns: 280px minmax(300px, 1fr) 280px;
-    gap: 20px;
-}
-
-.panel {
-    background: white;
-    padding: 22px;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-}
-
-.eyebrow {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.panel h2 {
-    font-size: 19px;
-    margin-top: 10px;
-}
-
-.description {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.5;
-}
-
-.count {
-    background: var(--bg);
-    padding: 15px;
-    border-radius: 11px;
-    margin-top: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.count strong {
-    color: var(--blue);
-    font-size: 24px;
-}
-
-.movement {
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-}
-
-.movement small {
-    display: block;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.main-panel {
-    min-height: 500px;
-    padding: 28px;
-}
-
-.main-panel h1 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.search {
-    display: flex;
-    gap: 10px;
-    margin: 27px 0;
-}
-
-.search input {
-    flex: 1;
-    min-width: 0;
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    outline: none;
-}
-
-.search button {
-    background: var(--blue);
-    color: white;
-    border: 0;
-    padding: 0 25px;
-    border-radius: 11px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.empty {
-    border: 1px dashed #cbd8e9;
-    border-radius: 14px;
-    padding: 40px 15px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.profile-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.avatar {
-    width: 45px;
-    height: 45px;
-    border-radius: 13px;
-    background: #eaf2ff;
-    color: var(--blue);
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-}
-
-.profile-row {
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.profile-row small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 6px;
-}
-
-.profile-row strong {
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-.tag {
-    display: inline-block;
-    background: #eaf2ff;
-    color: var(--blue);
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-@media(max-width: 1050px) {
-    .dashboard {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .main-panel {
-        grid-column: 1 / -1;
-        grid-row: 1;
-    }
-}
-
-@media(max-width: 650px) {
-    .dashboard {
-        grid-template-columns: 1fr;
-        padding: 12px;
-    }
-
-    .main-panel {
-        grid-column: auto;
-    }
-
-    header {
-        padding: 0 14px;
-    }
-
-    .header-logo .logo-name {
-        font-size: 25px;
-    }
-
-    .search {
-        flex-direction: column;
-    }
-
-    .search button {
-        padding: 14px;
-    }
-
-    .auth-card {
-        padding: 25px 20px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- ACCESSO -->
-
-<section id="auth" class="auth">
-
+:root{--blue:#1769e0;--blue2:#0e55c4;--ink:#17345e;--muted:#71819a;--bg:#f3f7ff;--line:#e4ebf5;--white:#fff;--red:#d94b55;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:28px}.auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 55px #183d7010}.brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.brand img{width:min(100%,340px);height:auto}.brand-tag{font-size:12px;letter-spacing:5px;font-weight:800;color:var(--blue);margin-top:7px}.tabs{display:flex;background:#f0f5fd;padding:5px;border-radius:12px;margin:20px 0}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;color:var(--muted);font-weight:700}.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #153d7012}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select,.searchbox input{width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}.field input:focus,.field select:focus,.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}.primary{width:100%;border:0;border-radius:11px;padding:14px;background:var(--blue);color:white;font-weight:800;margin-top:12px}.primary:hover{background:var(--blue2)}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}.notice{font-size:13px;padding:11px 12px;border-radius:10px;background:#fff7e8;color:#8b5a08;margin-top:14px;line-height:1.45}
+.app{min-height:100vh}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbrand{display:flex;align-items:center;gap:12px}.topbrand img{width:185px}.topbrand span{font-size:10px;letter-spacing:3px;color:var(--blue);font-weight:900;margin-left:-7px;margin-top:25px}.top-actions{display:flex;align-items:center;gap:12px}.status{font-size:12px;color:var(--green);font-weight:700}.logout{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:700}.layout{display:grid;grid-template-columns:280px minmax(320px,1fr) 280px;gap:20px;padding:22px;max-width:1600px;margin:auto}.panel,.main-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 22px #183d7007}.panel h2,.main-panel h1{margin:0 0 7px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--blue);font-weight:800}.sub{font-size:13px;color:var(--muted);line-height:1.5}.movement-list{margin-top:20px;display:grid;gap:13px}.movement{border-bottom:1px solid var(--line);padding-bottom:12px}.movement strong{display:block;font-size:13px}.movement small{color:var(--muted);font-size:11px}.count{display:flex;justify-content:space-between;align-items:center;background:#f3f7ff;padding:13px;border-radius:12px;margin-top:18px}.count b{font-size:22px;color:var(--blue)}.main-panel{padding:28px;min-height:520px}.main-panel h1{font-size:25px}.searchbox{display:flex;gap:10px;margin:25px 0 18px}.searchbox input{flex:1}.searchbox button{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:0 22px;font-weight:800}.empty{border:1px dashed #cbd8e9;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);font-size:14px}.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.avatar{width:44px;height:44px;border-radius:14px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-weight:900}.profile-row{padding:12px 0;border-bottom:1px solid var(--line)}.profile-row small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.profile-row strong{font-size:13px;overflow-wrap:anywhere}.tag{display:inline-block;background:#eaf2ff;color:var(--blue);font-size:11px;font-weight:800;padding:6px 9px;border-radius:20px;margin-top:14px}.result-card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.result-grid div{background:#f7f9fd;padding:11px;border-radius:10px}.result-grid small{display:block;color:var(--muted);font-size:11px}.result-grid strong{font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.actions button{border:1px solid var(--line);background:#fff;padding:10px 12px;border-radius:9px;font-size:12px;font-weight:800;color:var(--ink)}.actions .danger{color:var(--red);border-color:#f1d5d8}.actions .safe{color:var(--green);border-color:#cfe9df}.footnote{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}
+@media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.main-panel{grid-column:1/-1;grid-row:1}.left-panel{grid-column:1}.right-panel{grid-column:2}}
+@media(max-width:650px){.topbar{padding:0 15px}.topbrand img{width:145px}.layout{grid-template-columns:1fr;padding:12px}.main-panel,.left-panel,.right-panel{grid-column:1;grid-row:auto}.main-panel{padding:20px}.searchbox{flex-direction:column}.searchbox button{padding:13px}.auth-card{padding:25px 20px}}
+</style></head><body>
+    <section id="auth" class="auth-wrap">
 <div class="auth-card">
-
-<div class="logo">
-    <div class="logo-name">LEARNIX</div>
-    <div class="logo-operator">OPERATOR</div>
+<div class="brand">
+<h1 style="color:#1769e0;letter-spacing:3px;margin:0">LEARNIX</h1>
+<div class="brand-tag">OPERATOR</div>
 </div>
 
 <div class="tabs">
-    <button id="loginTab" class="active"
-    onclick="showMode('login')">Accedi</button>
-
-    <button id="registerTab"
-    onclick="showMode('register')">Registrati</button>
+<button id="loginTab" class="active" onclick="showMode('login')">Accedi</button>
+<button id="registerTab" onclick="showMode('register')">Registrati</button>
 </div>
-
-<!-- LOGIN -->
 
 <form id="loginForm">
-
 <div class="field">
-    <label>ID Operatore</label>
-    <input id="loginId" placeholder="Inserisci il tuo ID Operatore"
-    required>
+<label for="loginId">ID Operatore</label>
+<input id="loginId" autocomplete="username" placeholder="Es. LNX-OP-000001" required>
 </div>
-
 <div class="field">
-    <label>Password</label>
-    <input id="loginPassword" type="password"
-    placeholder="Inserisci la password" required>
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" autocomplete="current-password" placeholder="La tua password" required>
 </div>
-
 <button class="primary" type="submit">Accedi</button>
-
-<p class="small-text">
-Accedi utilizzando il tuo ID Operatore personale.
-</p>
-
 </form>
-
-<!-- REGISTRAZIONE -->
 
 <form id="registerForm" class="hidden">
-
 <div class="field">
-    <label>Nome</label>
-    <input id="regName" required placeholder="Nome">
+<label>Nome</label>
+<input id="regName" required autocomplete="given-name">
 </div>
-
 <div class="field">
-    <label>Cognome</label>
-    <input id="regSurname" required placeholder="Cognome">
+<label>Cognome</label>
+<input id="regSurname" required autocomplete="family-name">
 </div>
-
 <div class="field">
-    <label>Email</label>
-    <input id="regEmail" type="email" required placeholder="Email">
+<label>Email</label>
+<input id="regEmail" type="email" required autocomplete="email">
 </div>
-
 <div class="field">
-    <label>Regione</label>
-    <select id="regRegion" required>
-        <option value="">Seleziona la regione</option>
-        <option>Abruzzo</option>
-        <option>Basilicata</option>
-        <option>Calabria</option>
-        <option>Campania</option>
-        <option>Emilia-Romagna</option>
-        <option>Friuli-Venezia Giulia</option>
-        <option>Lazio</option>
-        <option>Liguria</option>
-        <option>Lombardia</option>
-        <option>Marche</option>
-        <option>Molise</option>
-        <option>Piemonte</option>
-        <option>Puglia</option>
-        <option>Sardegna</option>
-        <option>Sicilia</option>
-        <option>Toscana</option>
-        <option>Trentino-Alto Adige</option>
-        <option>Umbria</option>
-        <option>Valle d'Aosta</option>
-        <option>Veneto</option>
-    </select>
+<label for="regCountry">Paese</label>
+<select id="regCountry" required>
+<option value="">Seleziona il Paese</option>
+<option>Italia</option><option>Albania</option><option>Algeria</option>
+<option>Andorra</option><option>Angola</option><option>Arabia Saudita</option>
+<option>Argentina</option><option>Armenia</option><option>Australia</option>
+<option>Austria</option><option>Bahamas</option><option>Belgio</option>
+<option>Brasile</option><option>Bulgaria</option><option>Canada</option>
+<option>Cile</option><option>Cina</option><option>Cipro</option>
+<option>Colombia</option><option>Corea del Sud</option><option>Croazia</option>
+<option>Danimarca</option><option>Egitto</option><option>Emirati Arabi Uniti</option>
+<option>Estonia</option><option>Filippine</option><option>Finlandia</option>
+<option>Francia</option><option>Germania</option><option>Giappone</option>
+<option>Grecia</option><option>India</option><option>Indonesia</option>
+<option>Irlanda</option><option>Islanda</option><option>Israele</option>
+<option>Lettonia</option><option>Lituania</option><option>Lussemburgo</option>
+<option>Marocco</option><option>Messico</option><option>Norvegia</option>
+<option>Nuova Zelanda</option><option>Paesi Bassi</option><option>Pakistan</option>
+<option>Polonia</option><option>Portogallo</option><option>Regno Unito</option>
+<option>Repubblica Ceca</option><option>Romania</option><option>Russia</option>
+<option>Serbia</option><option>Singapore</option><option>Slovacchia</option>
+<option>Slovenia</option><option>Spagna</option><option>Stati Uniti</option>
+<option>Sudafrica</option><option>Svezia</option><option>Svizzera</option>
+<option>Thailandia</option><option>Turchia</option><option>Ucraina</option>
+<option>Ungheria</option><option>Uruguay</option><option>Venezuela</option>
+<option>Vietnam</option>
+</select>
 </div>
-
 <div class="field">
-    <label>Password</label>
-    <input id="regPassword" type="password"
-    required minlength="8" placeholder="Crea una password">
+<label>Password</label>
+<input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
 </div>
-
 <div class="field">
-    <label>Conferma password</label>
-    <input id="regPassword2" type="password"
-    required placeholder="Ripeti la password">
+<label>Conferma password</label>
+<input id="regPassword2" type="password" minlength="8" required autocomplete="new-password">
 </div>
-
-<button class="primary" type="submit">
-Crea account operatore
-</button>
-
-<p class="small-text">
-Al termine della registrazione verrà generato
-automaticamente il tuo ID Operatore.
-</p>
-
+<button class="primary" type="submit">Crea account operatore</button>
 </form>
 
+<div class="notice">Questa è la struttura grafica iniziale. Registrazione, accesso e operazioni sugli account verranno attivati collegando il servizio sicuro del progetto.</div>
+<p class="hint">L'ID Operatore verrà assegnato automaticamente dopo la registrazione. Conservalo: servirà per ogni accesso.</p>
 </div>
 </section>
 
-<!-- DASHBOARD -->
-
-<section id="app" class="hidden">
-
-<header>
-
-<div class="header-logo">
-    <div class="logo-name">LEARNIX</div>
-    <div class="logo-operator">OPERATOR</div>
+<section id="app" class="app hidden">
+<header class="topbar">
+<div class="topbrand">
+<strong style="color:#1769e0;letter-spacing:2px">LEARNIX</strong>
+<span>OPERATOR</span>
 </div>
-
-<button class="logout" onclick="logout()">Esci</button>
-
+<div class="top-actions">
+<span class="status">● Area operatori</span>
+<button class="logout" id="logoutBtn">Esci</button>
+</div>
 </header>
 
-<div class="dashboard">
-
-<!-- MOVIMENTI -->
-
-<aside class="panel">
-
+<div class="layout">
+<aside class="panel left-panel">
 <div class="eyebrow">Attività personale</div>
-
 <h2>I tuoi movimenti</h2>
-
-<p class="description">
-Cronologia delle operazioni effettuate.
-</p>
-
+<p class="sub">Cronologia delle operazioni effettuate.</p>
 <div class="count">
-    <span>Clienti gestiti</span>
-    <strong id="clientCount">0</strong>
+<span class="sub">Clienti gestiti</span>
+<b id="clientCount">0</b>
 </div>
-
-<div id="movements">
-    <div class="empty">
-        Non ci sono ancora movimenti.
-    </div>
+<div id="movements" class="movement-list">
+<div class="empty">Non ci sono ancora movimenti.</div>
 </div>
-
 </aside>
 
-<!-- RICERCA -->
-
-<main class="panel main-panel">
-
-<div class="eyebrow">Gestione utenti</div>
-
-<h1>Cerca un utente</h1>
-
-<p class="description">
-Inserisci l'indirizzo email dell'account LEARNIX
-che desideri consultare.
-</p>
-
-<div class="search">
-
-<input id="userSearch" type="email"
-placeholder="nome@email.it">
-
-<button onclick="searchUser()">Cerca</button>
-
+<main class="main-panel">
+<div class="eyebrow">Gestione LEARNIX</div>
+<h1>Ricerca utente</h1>
+<p class="sub">Inserisci l'indirizzo email dell'utente LEARNIX che desideri cercare.</p>
+<div class="searchbox">
+<input id="userEmail" type="email" placeholder="Email dell'utente LEARNIX">
+<button id="searchBtn">Cerca</button>
 </div>
-
 <div id="searchResult" class="empty">
-La scheda dell'utente apparirà qui dopo la ricerca.
+Inserisci un indirizzo email per visualizzare i dati dell'utente.
 </div>
-
 </main>
 
-<!-- PROFILO -->
-
-<aside class="panel">
-
-<div class="eyebrow">Il tuo account</div>
-
+<aside class="panel right-panel">
 <div class="profile-head">
-
 <div class="avatar" id="avatar">OP</div>
-
 <div>
-    <h2 id="profileName">Operatore</h2>
-    <p class="description">Profilo operatore</p>
+<div class="eyebrow">Profilo operatore</div>
+<strong id="profileName">Operatore</strong>
 </div>
-
 </div>
-
 <div class="profile-row">
-    <small>Nome e cognome</small>
-    <strong id="profileFullName">—</strong>
+<small>Nome</small>
+<strong id="profileFirstName">—</strong>
 </div>
-
 <div class="profile-row">
-    <small>ID Operatore</small>
-    <strong id="profileId">—</strong>
+<small>Cognome</small>
+<strong id="profileLastName">—</strong>
 </div>
-
 <div class="profile-row">
-    <small>Regione</small>
-    <strong id="profileRegion">—</strong>
+<small>ID Operatore</small>
+<strong id="profileId">—</strong>
 </div>
-
 <div class="profile-row">
-    <small>Email</small>
-    <strong id="profileEmail">—</strong>
+<small>Paese</small>
+<strong id="profileCountry">—</strong>
 </div>
-
-<span class="tag">OPERATORE</span>
-
+<span class="tag">Operatore LEARNIX</span>
+<p class="footnote">Il profilo mostra le informazioni dell'operatore attualmente collegato.</p>
 </aside>
-
 </div>
 </section>
 
 <script>
-
-// CAMBIO LOGIN / REGISTRAZIONE
+const $ = id => document.getElementById(id);
 
 function showMode(mode) {
-
-    const login = mode === "login";
-
-    document.getElementById("loginForm")
-        .classList.toggle("hidden", !login);
-
-    document.getElementById("registerForm")
-        .classList.toggle("hidden", login);
-
-    document.getElementById("loginTab")
-        .classList.toggle("active", login);
-
-    document.getElementById("registerTab")
-        .classList.toggle("active", !login);
+  const login = mode === 'login';
+  $('loginForm').classList.toggle('hidden', !login);
+  $('registerForm').classList.toggle('hidden', login);
+  $('loginTab').classList.toggle('active', login);
+  $('registerTab').classList.toggle('active', !login);
 }
 
-// LOGIN
+$('registerForm').addEventListener('submit', event => {
+  event.preventDefault();
 
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
+  if ($('regPassword').value !== $('regPassword2').value) {
+    alert('Le password non coincidono.');
+    return;
+  }
 
-    e.preventDefault();
-
-    alert("Accesso non ancora attivo. Occorre collegare il sistema di autenticazione sicuro.");
-
+  alert('La registrazione non è ancora attiva. È necessario collegare il backend sicuro.');
 });
 
-// REGISTRAZIONE
-
-document.getElementById("registerForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const password =
-        document.getElementById("regPassword").value;
-
-    const confirm =
-        document.getElementById("regPassword2").value;
-
-    if(password !== confirm) {
-        alert("Le password non coincidono.");
-        return;
-    }
-
-    alert("Registrazione non ancora attiva. Occorre collegare il backend sicuro.");
-
+$('loginForm').addEventListener('submit', event => {
+  event.preventDefault();
+  alert('L’accesso non è ancora attivo. È necessario collegare il backend sicuro.');
 });
 
-// RICERCA UTENTI
+$('logoutBtn').addEventListener('click', () => {
+  $('app').classList.add('hidden');
+  $('auth').classList.remove('hidden');
+  $('loginForm').reset();
+});
 
-function searchUser() {
+$('searchBtn').addEventListener('click', () => {
+  const email = $('userEmail').value.trim();
 
-    const email =
-        document.getElementById("userSearch").value.trim();
+  if (!email) {
+    alert('Inserisci l’email dell’utente.');
+    return;
+  }
 
-    if(!email) {
-        alert("Inserisci un indirizzo email.");
-        return;
-    }
-
-    alert("La ricerca sarà attivata tramite il backend LEARNIX.");
-
-}
-
-// USCITA
-
-function logout() {
-
-    document.getElementById("app")
-        .classList.add("hidden");
-
-    document.getElementById("auth")
-        .classList.remove("hidden");
-
-}
-
+  $('searchResult').textContent =
+    'La ricerca degli utenti sarà disponibile quando verrà collegato il backend sicuro.';
+});
 </script>
-
 </body>
 </html>
-
-
-
-
-
