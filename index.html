@@ -178,7 +178,7 @@ button{cursor:pointer}
 </form>
 
 <div id="message" class="message"></div>
-  <div class="notice">Gli account operatore devono essere approvati prima di poter accedere alla dashboard.</div>
+<div class="notice">Gli account operatore devono essere approvati prima di poter accedere alla dashboard.</div>
 <p class="hint">L'ID Operatore viene assegnato automaticamente dopo la registrazione.</p>
 </div>
 </section>
@@ -261,9 +261,9 @@ button{cursor:pointer}
 
 <form id="newOperatorForm" class="admin-form hidden">
 <h3>Nuovo operatore</h3>
-<p class="sub">Inserisci l'indirizzo email. Username e password temporanea verranno generati automaticamente.</p>
+<p class="sub">Inserisci l'email della persona da invitare. Le credenziali saranno generate automaticamente.</p>
 <div class="field">
-<label>Email del nuovo operatore</label>
+<label>Email</label>
 <input id="newEmail" type="email" required autocomplete="email" placeholder="nome@email.com">
 </div>
 <button class="primary" id="createOperatorBtn" type="submit">Genera credenziali</button>
@@ -272,7 +272,7 @@ button{cursor:pointer}
 </form>
 
 <div class="info-box">
-La creazione viene verificata dalla funzione protetta di Supabase. Solo un amministratore approvato può utilizzarla.
+La creazione viene eseguita dalla funzione protetta create-operator su Supabase. Le credenziali temporanee vengono mostrate una sola volta.
 </div>
 </div>
 
@@ -358,7 +358,7 @@ if(error)throw error;
 
 if(data.user){
 showMessage('Registrazione inviata! Controlla la tua email per confermare l’account. Dopo la conferma dovrai attendere l’approvazione di un amministratore.','success');
-  $('registerForm').reset();
+$('registerForm').reset();
 }
 }catch(error){
 showMessage('Errore: '+error.message,'error');
@@ -460,50 +460,97 @@ if(currentProfile?.role!=='admin')return;
 $('newOperatorForm').classList.toggle('hidden');
 });
 
-$('newOperatorForm').addEventListener('submit',async event=>{
+$('newOperatorForm').addEventListener('submit', async event => {
 event.preventDefault();
-if(currentProfile?.role!=='admin' || currentProfile?.approved!==true){
-showCreateMessage('Non sei autorizzato a creare operatori.','error');
-return;
+
+if (currentProfile?.role !== 'admin' || currentProfile?.approved !== true) {
+  showCreateMessage('Accesso negato: solo ADMIN LEARNIX approvato può creare operatori.', 'error');
+  return;
 }
-const email=$('newEmail').value.trim().toLowerCase();
-const button=$('createOperatorBtn');
-const box=$('credentialsBox');
+
+const email = $('newEmail').value.trim().toLowerCase();
+const button = $('createOperatorBtn');
+const box = $('credentialsBox');
+
+if (!email) {
+  showCreateMessage('Inserisci un indirizzo email valido.', 'error');
+  return;
+}
+
+button.disabled = true;
+button.textContent = 'Creazione in corso...';
 box.classList.add('hidden');
-box.textContent='';
-showCreateMessage('Creazione account in corso...','success');
-button.disabled=true;
-button.textContent='Creazione in corso...';
-try{
-const {data,error}=await client.functions.invoke('create-operator',{body:{email}});
-if(error)throw error;
-if(!data || data.success!==true || !data.credentials){
-throw new Error(data?.error || 'La funzione non ha restituito le credenziali previste.');
+box.textContent = '';
+showCreateMessage('Invio della richiesta a Supabase...', 'success');
+
+try {
+  const { data, error } = await client.functions.invoke('create-operator', {
+    body: { email }
+  });
+
+  if (error) {
+    let detail = error.message || 'La funzione ha restituito un errore.';
+    try {
+      if (error.context && typeof error.context.json === 'function') {
+        const payload = await error.context.json();
+        if (payload?.error) detail = payload.error;
+        else if (payload?.message) detail = payload.message;
+      }
+    } catch (_) {}
+    throw new Error(detail);
+  }
+
+  if (!data || data.success !== true || !data.credentials) {
+    throw new Error(data?.error || data?.message || 'Risposta non valida dalla funzione create-operator.');
+  }
+
+  const c = data.credentials;
+  const lines = [
+    'EMAIL: ' + (c.email || email),
+    'USERNAME: ' + (c.username || 'Non restituito dalla funzione'),
+    'PASSWORD TEMPORANEA: ' + (c.password || 'Non restituita dalla funzione'),
+    'ID OPERATORE: ' + (c.operator_id || 'Non restituito dalla funzione')
+  ];
+
+  box.textContent = '';
+  const title = document.createElement('strong');
+  title.textContent = 'Operatore creato: salva queste credenziali adesso';
+  box.appendChild(title);
+
+  lines.forEach(line => {
+    const row = document.createElement('div');
+    row.style.marginTop = '8px';
+    const code = document.createElement('code');
+    code.textContent = line;
+    row.appendChild(code);
+    box.appendChild(row);
+  });
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'copy-button';
+  copy.textContent = 'Copia credenziali';
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      copy.textContent = 'Copiate!';
+    } catch (_) {
+      copy.textContent = 'Copia non disponibile';
+    }
+  });
+  box.appendChild(copy);
+  box.classList.remove('hidden');
+
+  showCreateMessage('Creazione completata. Conserva le credenziali: la password temporanea potrebbe non essere mostrata di nuovo.', 'success');
+  $('newOperatorForm').reset();
+
+} catch (error) {
+  console.error('create-operator:', error);
+  showCreateMessage('Errore durante la creazione: ' + (error.message || 'errore sconosciuto'), 'error');
+} finally {
+  button.disabled = false;
+  button.textContent = 'Genera credenziali';
 }
-const c=data.credentials;
-const rows=[['Email',c.email],['Username',c.username],['Password temporanea',c.password],['ID Operatore',c.operator_id]];
-const title=document.createElement('strong');
-title.textContent='Operatore creato. Conserva queste credenziali:';
-box.appendChild(title);
-rows.forEach(([label,value])=>{
-const line=document.createElement('div');line.style.marginTop='9px';
-const name=document.createElement('b');name.textContent=label+': ';
-const code=document.createElement('code');code.textContent=value || '—';
-line.append(name,code);box.appendChild(line);
-});
-const copy=document.createElement('button');copy.type='button';copy.className='copy-button';copy.textContent='Copia credenziali';
-copy.addEventListener('click',async()=>{
-const text=rows.map(([label,value])=>label+': '+(value || '—')).join('\n');
-try{await navigator.clipboard.writeText(text);copy.textContent='Copiate!';}
-catch(_){copy.textContent='Copia non disponibile';}
-});
-box.appendChild(copy);box.classList.remove('hidden');
-showCreateMessage('Account creato correttamente. Ricorda che è in attesa di approvazione.','success');
-$('newOperatorForm').reset();
-}catch(error){
-console.error(error);
-showCreateMessage('Errore durante la creazione: '+(error.message || 'errore sconosciuto'),'error');
-}finally{button.disabled=false;button.textContent='Genera credenziali';}
 });
 
 $('registerForm').addEventListener('submit',registerOperator);
