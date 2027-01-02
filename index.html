@@ -22,17 +22,13 @@ button{cursor:pointer}
 .auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 18px 55px #183d7010}
 .brand{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
 .brand-tag{font-size:12px;letter-spacing:5px;font-weight:800;color:var(--blue);margin-top:7px}
-.tabs{display:flex;background:#f0f5fd;padding:5px;border-radius:12px;margin:20px 0}
-.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:9px;color:var(--muted);font-weight:700}
-.tabs button.active{background:#fff;color:var(--blue);box-shadow:0 2px 8px #153d7012}
 .field{margin:13px 0}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
-.field input,.field select,.searchbox input{width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}
-.field input:focus,.field select:focus,.searchbox input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}
+.field input{width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none;background:#fff;color:var(--ink)}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e014}
 .primary{width:100%;border:0;border-radius:11px;padding:14px;background:var(--blue);color:white;font-weight:800;margin-top:12px}
 .primary:hover{background:var(--blue2)}
 .primary:disabled{opacity:.6;cursor:not-allowed}
-.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 15px;border-radius:10px;font-weight:700}
 .hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
 .notice{font-size:13px;padding:11px 12px;border-radius:10px;background:#fff7e8;color:#8b5a08;margin-top:14px;line-height:1.45}
 .message{font-size:13px;padding:12px;border-radius:10px;margin-top:14px;display:none;line-height:1.5}
@@ -60,7 +56,7 @@ button{cursor:pointer}
 .main-panel{padding:28px;min-height:520px}
 .main-panel h1{font-size:25px}
 .searchbox{display:flex;gap:10px;margin:25px 0 18px}
-.searchbox input{flex:1}
+.searchbox input{flex:1;width:100%;border:1px solid #dce5f1;border-radius:11px;padding:13px 14px;outline:none}
 .searchbox button{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:0 22px;font-weight:800}
 .empty{border:1px dashed #cbd8e9;border-radius:15px;padding:38px 20px;text-align:center;color:var(--muted);font-size:14px}
 .profile-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
@@ -105,90 +101,62 @@ button{cursor:pointer}
 
 <section id="auth" class="auth-wrap">
 <div class="auth-card">
+
 <div class="brand">
 <h1 style="color:#1769e0;letter-spacing:3px;margin:0">LEARNIX</h1>
 <div class="brand-tag">OPERATOR</div>
 </div>
 
-<div class="tabs">
-<button id="loginTab" class="active" onclick="showMode('login')">Accedi</button>
-<button id="registerTab" onclick="showMode('register')">Registrati</button>
-</div>
-
 <form id="loginForm">
 <div class="field">
-<label>Email operatore</label>
-<input id="loginEmail" type="email" required autocomplete="username">
+<label>ID Operatore</label>
+<input id="loginOperatorId" type="text" required autocomplete="username" placeholder="Es. LNX-000001">
 </div>
+
 <div class="field">
 <label>Password</label>
 <input id="loginPassword" type="password" required autocomplete="current-password">
 </div>
+
 <button class="primary" type="submit">Accedi</button>
 </form>
 
-<form id="registerForm" class="hidden">
+<form id="firstPasswordForm" class="hidden">
+<h2 style="font-size:20px;margin:8px 0">Imposta la tua password</h2>
+<p class="sub">È il tuo primo accesso. Per continuare devi sostituire la password temporanea con una password personale.</p>
+
 <div class="field">
-<label>Nome</label>
-<input id="regName" required autocomplete="given-name">
+<label>Nuova password</label>
+<input id="firstNewPassword" type="password" minlength="10" required autocomplete="new-password">
 </div>
+
 <div class="field">
-<label>Cognome</label>
-<input id="regSurname" required autocomplete="family-name">
+<label>Conferma nuova password</label>
+<input id="firstConfirmPassword" type="password" minlength="10" required autocomplete="new-password">
 </div>
-<div class="field">
-<label>Email</label>
-<input id="regEmail" type="email" required autocomplete="email">
-</div>
-<div class="field">
-<label>Paese</label>
-<select id="regCountry" required>
-<option value="">Seleziona il Paese</option>
-<option>Italia</option><option>Albania</option><option>Algeria</option>
-<option>Andorra</option><option>Angola</option><option>Arabia Saudita</option>
-<option>Argentina</option><option>Armenia</option><option>Australia</option>
-<option>Austria</option><option>Belgio</option><option>Brasile</option>
-<option>Bulgaria</option><option>Canada</option><option>Cile</option>
-<option>Cina</option><option>Cipro</option><option>Colombia</option>
-<option>Croazia</option><option>Danimarca</option><option>Egitto</option>
-<option>Finlandia</option><option>Francia</option><option>Germania</option>
-<option>Giappone</option><option>Grecia</option><option>India</option>
-<option>Indonesia</option><option>Irlanda</option><option>Islanda</option>
-<option>Israele</option><option>Marocco</option><option>Messico</option>
-<option>Norvegia</option><option>Nuova Zelanda</option><option>Paesi Bassi</option>
-<option>Pakistan</option><option>Polonia</option><option>Portogallo</option>
-<option>Regno Unito</option><option>Repubblica Ceca</option><option>Romania</option>
-<option>Russia</option><option>Serbia</option><option>Singapore</option>
-<option>Slovacchia</option><option>Slovenia</option><option>Spagna</option>
-<option>Stati Uniti</option><option>Sudafrica</option><option>Svezia</option>
-<option>Svizzera</option><option>Thailandia</option><option>Turchia</option>
-<option>Ucraina</option><option>Ungheria</option><option>Uruguay</option>
-<option>Venezuela</option><option>Vietnam</option>
-</select>
-</div>
-<div class="field">
-<label>Password</label>
-<input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
-</div>
-<div class="field">
-<label>Conferma password</label>
-<input id="regPassword2" type="password" minlength="8" required autocomplete="new-password">
-</div>
-<button class="primary" type="submit">Crea account operatore</button>
+
+<button class="primary" type="submit">Salva password e continua</button>
 </form>
 
 <div id="message" class="message"></div>
-<div class="notice">Gli account operatore devono essere approvati prima di poter accedere alla dashboard.</div>
-<p class="hint">L'ID Operatore viene assegnato automaticamente dopo la registrazione.</p>
+
+<div class="notice">
+Gli account operatore devono essere approvati prima di poter accedere alla dashboard.
+</div>
+
+<p class="hint">Accesso riservato. Gli account vengono creati esclusivamente da ADMIN LEARNIX.</p>
+
 </div>
 </section>
 
 <section id="app" class="app hidden">
+
 <header class="topbar">
 <div class="topbrand">
 <strong style="color:#1769e0;letter-spacing:2px">LEARNIX</strong>
 <span>OPERATOR</span>
 </div>
+
 <div class="top-actions">
 <span class="status">● Area riservata</span>
 <button class="logout" id="logoutBtn">Esci</button>
@@ -201,10 +169,12 @@ button{cursor:pointer}
 <div class="eyebrow">Attività personale</div>
 <h2>I tuoi movimenti</h2>
 <p class="sub">Cronologia delle operazioni effettuate.</p>
+
 <div class="count">
 <span class="sub">Clienti gestiti</span>
 <b id="clientCount">0</b>
 </div>
+
 <div class="movement-list" id="movements">
 <div class="empty">Non ci sono ancora movimenti.</div>
 </div>
@@ -224,6 +194,7 @@ button{cursor:pointer}
 </main>
 
 <aside class="panel">
+
 <div class="profile-head">
 <div class="avatar" id="avatar">OP</div>
 <div>
@@ -236,14 +207,17 @@ button{cursor:pointer}
 <small>Nome</small>
 <strong id="profileFirstName">—</strong>
 </div>
+
 <div class="profile-row">
 <small>Cognome</small>
 <strong id="profileLastName">—</strong>
 </div>
+
 <div class="profile-row">
 <small>ID Operatore</small>
 <strong id="profileId">—</strong>
 </div>
+
 <div class="profile-row">
 <small>Paese</small>
 <strong id="profileCountry">—</strong>
@@ -251,7 +225,6 @@ button{cursor:pointer}
 
 <span class="tag" id="roleBadge">Operatore LEARNIX</span>
 
-<!-- VISIBILE SOLO AGLI ADMIN -->
 <div id="adminSection" class="admin-section hidden">
 <div class="eyebrow">Amministrazione</div>
 <h2 style="margin:8px 0;font-size:18px">Gestione operatori</h2>
@@ -262,11 +235,14 @@ button{cursor:pointer}
 <form id="newOperatorForm" class="admin-form hidden">
 <h3>Nuovo operatore</h3>
 <p class="sub">Inserisci l'email della persona da invitare. Le credenziali saranno generate automaticamente.</p>
+
 <div class="field">
 <label>Email</label>
 <input id="newEmail" type="email" required autocomplete="email" placeholder="nome@email.com">
 </div>
+
 <button class="primary" id="createOperatorBtn" type="submit">Genera credenziali</button>
+
 <div id="createMessage" class="message"></div>
 <div id="credentialsBox" class="credentials hidden"></div>
 </form>
@@ -292,15 +268,6 @@ const $ = id => document.getElementById(id);
 let currentProfile = null;
 let loadingProfile = false;
 
-function showMode(mode){
-const login = mode === 'login';
-$('loginForm').classList.toggle('hidden',!login);
-$('registerForm').classList.toggle('hidden',login);
-$('loginTab').classList.toggle('active',login);
-$('registerTab').classList.toggle('active',!login);
-clearMessage();
-}
-
 function showMessage(text,type){
 const box=$('message');
 box.textContent=text;
@@ -318,75 +285,110 @@ box.textContent=text;
 box.className='message '+type;
 }
 
-async function registerOperator(event){
-event.preventDefault();
-clearMessage();
-
-const firstName=$('regName').value.trim();
-const lastName=$('regSurname').value.trim();
-const email=$('regEmail').value.trim();
-const country=$('regCountry').value;
-const password=$('regPassword').value;
-const password2=$('regPassword2').value;
-
-if(password!==password2){
-showMessage('Le password non coincidono.','error');
-return;
-}
-if(password.length<8){
-showMessage('La password deve contenere almeno 8 caratteri.','error');
-return;
-}
-
-const button=$('registerForm').querySelector('button');
-button.disabled=true;
-button.textContent='Registrazione in corso...';
-
-try{
-const {data,error}=await client.auth.signUp({
-email,password,
-options:{
-data:{
-account_type:'operator',
-first_name:firstName,
-last_name:lastName,
-country
-}
-}
-});
-if(error)throw error;
-
-if(data.user){
-showMessage('Registrazione inviata! Controlla la tua email per confermare l’account. Dopo la conferma dovrai attendere l’approvazione di un amministratore.','success');
-$('registerForm').reset();
-}
-}catch(error){
-showMessage('Errore: '+error.message,'error');
-}finally{
-button.disabled=false;
-button.textContent='Crea account operatore';
-}
-}
-
 async function loginOperator(event){
 event.preventDefault();
 clearMessage();
 
-const email=$('loginEmail').value.trim();
+const operatorId=$('loginOperatorId').value.trim();
 const password=$('loginPassword').value;
 const button=$('loginForm').querySelector('button');
+
 button.disabled=true;
-button.textContent='Accesso in corso...';
+button.textContent='Verifica credenziali...';
 
 try{
-const {error}=await client.auth.signInWithPassword({email,password});
-if(error)throw error;
+const {data,error}=await client.functions.invoke('login-operator',{
+body:{operator_id:operatorId,password}
+});
+
+if(error){
+let detail=error.message||'Accesso non riuscito.';
+try{
+const payload=await error.context.json();
+detail=payload?.error||payload?.message||detail;
+}catch(_){}
+throw new Error(detail);
+}
+
+if(!data?.success||!data?.session?.access_token||!data?.session?.refresh_token){
+throw new Error(data?.error||'Risposta non valida da login-operator.');
+}
+
+const {error:setError}=await client.auth.setSession({
+access_token:data.session.access_token,
+refresh_token:data.session.refresh_token
+});
+
+if(setError)throw setError;
+
+if(data.must_change_password===true){
+$('loginForm').classList.add('hidden');
+$('firstPasswordForm').classList.remove('hidden');
+$('message').className='message success';
+$('message').textContent='Primo accesso: devi impostare una nuova password per continuare.';
+}
+
 }catch(error){
 await client.auth.signOut();
-showMessage('Accesso non riuscito: '+error.message,'error');
+showMessage('Accesso non riuscito: '+(error.message||'errore sconosciuto'),'error');
 }finally{
 button.disabled=false;
 button.textContent='Accedi';
+}
+}
+
+async function changeFirstPassword(event){
+event.preventDefault();
+
+const password=$('firstNewPassword').value;
+const confirm=$('firstConfirmPassword').value;
+
+if(password.length<10){
+showMessage('La nuova password deve contenere almeno 10 caratteri.','error');
+return;
+}
+
+if(password!==confirm){
+showMessage('Le password non coincidono.','error');
+return;
+}
+
+const button=$('firstPasswordForm').querySelector('button');
+button.disabled=true;
+button.textContent='Salvataggio...';
+
+try{
+const {data,error}=await client.functions.invoke('change-operator-password',{
+body:{new_password:password}
+});
+
+if(error){
+let detail=error.message||'Impossibile completare il primo accesso.';
+try{
+const payload=await error.context.json();
+detail=payload?.error||payload?.message||detail;
+}catch(_){}
+throw new Error(detail);
+}
+
+if(!data?.success){
+throw new Error(data?.error||'La funzione non ha confermato il cambio password.');
+}
+
+$('firstPasswordForm').classList.add('hidden');
+$('loginForm').classList.remove('hidden');
+$('firstPasswordForm').reset();
+
+showMessage('Password aggiornata. Accesso completato.','success');
+
+const {data:{user}}=await client.auth.getUser();
+if(user)await loadOperatorProfile(user);
+
+}catch(error){
+showMessage('Errore: '+(error.message||'impossibile cambiare password'),'error');
+}finally{
+button.disabled=false;
+button.textContent='Salva password e continua';
 }
 }
 
@@ -403,7 +405,7 @@ const {data,error}=await client
 
 if(error||!data){
 await client.auth.signOut();
-showMessage('Profilo operatore non trovato. Controlla la registrazione.','error');
+showMessage('Profilo operatore non trovato.','error');
 return;
 }
 
@@ -414,29 +416,46 @@ return;
 }
 
 currentProfile=data;
-const isAdmin=data.role==='admin';
 
-$('profileName').textContent=data.first_name+' '+data.last_name;
-$('profileFirstName').textContent=data.first_name;
-$('profileLastName').textContent=data.last_name;
+if(data.must_change_password===true){
+$('auth').classList.remove('hidden');
+$('app').classList.add('hidden');
+$('loginForm').classList.add('hidden');
+$('firstPasswordForm').classList.remove('hidden');
+$('message').className='message success';
+$('message').textContent='Primo accesso: devi impostare una nuova password per continuare.';
+return;
+}
+
+const isAdmin=data.role==='admin';
+const firstName=data.first_name||'Operatore';
+const lastName=data.last_name||'';
+
+$('profileName').textContent=(firstName+' '+lastName).trim();
+$('profileFirstName').textContent=firstName;
+$('profileLastName').textContent=lastName||'—';
 $('profileId').textContent=data.operator_id;
 $('profileCountry').textContent=data.country;
 
-$('avatar').textContent=(data.first_name.charAt(0)+data.last_name.charAt(0)).toUpperCase();
+$('avatar').textContent=((firstName.charAt(0)||'O')+(lastName.charAt(0)||'')).toUpperCase();
 
 if(isAdmin){
 $('profileName').innerHTML='';
+
 const name=document.createElement('span');
-name.textContent=data.first_name+' '+data.last_name;
+name.textContent=(firstName+' '+lastName).trim();
+
 const crown=document.createElement('span');
 crown.className='crown';
 crown.textContent=' 👑';
+
 $('profileName').append(name,crown);
 
 $('profileEyebrow').textContent='Profilo amministratore';
 $('roleBadge').textContent='ADMIN LEARNIX';
 $('roleBadge').className='tag admin-tag';
 $('adminSection').classList.remove('hidden');
+
 }else{
 $('profileEyebrow').textContent='Profilo operatore';
 $('roleBadge').textContent='OPERATORE LEARNIX';
@@ -460,108 +479,119 @@ if(currentProfile?.role!=='admin')return;
 $('newOperatorForm').classList.toggle('hidden');
 });
 
-$('newOperatorForm').addEventListener('submit', async event => {
+$('newOperatorForm').addEventListener('submit',async event=>{
 event.preventDefault();
 
-if (currentProfile?.role !== 'admin' || currentProfile?.approved !== true) {
-  showCreateMessage('Accesso negato: solo ADMIN LEARNIX approvato può creare operatori.', 'error');
-  return;
+if(currentProfile?.role!=='admin'||currentProfile?.approved!==true){
+showCreateMessage('Accesso negato: solo ADMIN LEARNIX approvato può creare operatori.','error');
+return;
 }
 
-const email = $('newEmail').value.trim().toLowerCase();
-const button = $('createOperatorBtn');
-const box = $('credentialsBox');
+const email=$('newEmail').value.trim().toLowerCase();
+const button=$('createOperatorBtn');
+const box=$('credentialsBox');
 
-if (!email) {
-  showCreateMessage('Inserisci un indirizzo email valido.', 'error');
-  return;
+if(!email){
+showCreateMessage('Inserisci un indirizzo email valido.','error');
+return;
 }
 
-button.disabled = true;
-button.textContent = 'Creazione in corso...';
+button.disabled=true;
+button.textContent='Creazione in corso...';
 box.classList.add('hidden');
-box.textContent = '';
-showCreateMessage('Invio della richiesta a Supabase...', 'success');
+box.textContent='';
 
-try {
-  const { data, error } = await client.functions.invoke('create-operator', {
-    body: { email }
-  });
+showCreateMessage('Invio della richiesta a Supabase...','success');
 
-  if (error) {
-    let detail = error.message || 'La funzione ha restituito un errore.';
-    try {
-      if (error.context && typeof error.context.json === 'function') {
-        const payload = await error.context.json();
-        if (payload?.error) detail = payload.error;
-        else if (payload?.message) detail = payload.message;
-      }
-    } catch (_) {}
-    throw new Error(detail);
-  }
+try{
+const {data,error}=await client.functions.invoke('create-operator',{
+body:{email}
+});
 
-  if (!data || data.success !== true || !data.credentials) {
-    throw new Error(data?.error || data?.message || 'Risposta non valida dalla funzione create-operator.');
-  }
+if(error){
+let detail=error.message||'La funzione ha restituito un errore.';
+try{
+if(error.context&&typeof error.context.json==='function'){
+const payload=await error.context.json();
+if(payload?.error)detail=payload.error;
+else if(payload?.message)detail=payload.message;
+}
+}catch(_){}
+throw new Error(detail);
+}
 
-  const c = data.credentials;
-  const lines = [
-    'EMAIL: ' + (c.email || email),
-    'USERNAME: ' + (c.username || 'Non restituito dalla funzione'),
-    'PASSWORD TEMPORANEA: ' + (c.password || 'Non restituita dalla funzione'),
-    'ID OPERATORE: ' + (c.operator_id || 'Non restituito dalla funzione')
-  ];
+if(!data||data.success!==true||!data.credentials){
+throw new Error(data?.error||data?.message||'Risposta non valida dalla funzione create-operator.');
+}
 
-  box.textContent = '';
-  const title = document.createElement('strong');
-  title.textContent = 'Operatore creato: salva queste credenziali adesso';
-  box.appendChild(title);
+const c=data.credentials;
 
-  lines.forEach(line => {
-    const row = document.createElement('div');
-    row.style.marginTop = '8px';
-    const code = document.createElement('code');
-    code.textContent = line;
-    row.appendChild(code);
-    box.appendChild(row);
-  });
+const lines=[
+'EMAIL: '+(c.email||email),
+'ID OPERATORE: '+(c.operator_id||c.username||'Non restituito'),
+'PASSWORD TEMPORANEA: '+(c.password||'Non restituita')
+];
 
-  const copy = document.createElement('button');
-  copy.type = 'button';
-  copy.className = 'copy-button';
-  copy.textContent = 'Copia credenziali';
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(lines.join('\n'));
-      copy.textContent = 'Copiate!';
-    } catch (_) {
-      copy.textContent = 'Copia non disponibile';
-    }
-  });
-  box.appendChild(copy);
-  box.classList.remove('hidden');
+box.textContent='';
 
-  showCreateMessage('Creazione completata. Conserva le credenziali: la password temporanea potrebbe non essere mostrata di nuovo.', 'success');
-  $('newOperatorForm').reset();
+const title=document.createElement('strong');
+title.textContent='Operatore creato: salva queste credenziali adesso';
+box.appendChild(title);
 
-} catch (error) {
-  console.error('create-operator:', error);
-  showCreateMessage('Errore durante la creazione: ' + (error.message || 'errore sconosciuto'), 'error');
-} finally {
-  button.disabled = false;
-  button.textContent = 'Genera credenziali';
+lines.forEach(line=>{
+const row=document.createElement('div');
+row.style.marginTop='8px';
+const code=document.createElement('code');
+code.textContent=line;
+row.appendChild(code);
+box.appendChild(row);
+});
+
+const copy=document.createElement('button');
+copy.type='button';
+copy.className='copy-button';
+copy.textContent='Copia credenziali';
+
+copy.addEventListener('click',async()=>{
+try{
+await navigator.clipboard.writeText(lines.join('\n'));
+copy.textContent='Copiate!';
+}catch(_){
+copy.textContent='Copia non disponibile';
 }
 });
 
-$('registerForm').addEventListener('submit',registerOperator);
+box.appendChild(copy);
+box.classList.remove('hidden');
+
+showCreateMessage('Creazione completata. Conserva le credenziali: la password temporanea potrebbe non essere mostrata di nuovo.','success');
+$('newOperatorForm').reset();
+
+}catch(error){
+console.error('create-operator:',error);
+showCreateMessage('Errore durante la creazione: '+(error.message||'errore sconosciuto'),'error');
+}finally{
+button.disabled=false;
+button.textContent='Genera credenziali';
+}
+});
+
 $('loginForm').addEventListener('submit',loginOperator);
+$('firstPasswordForm').addEventListener('submit',changeFirstPassword);
 
 $('logoutBtn').addEventListener('click',async()=>{
 await client.auth.signOut();
+
 currentProfile=null;
 $('app').classList.add('hidden');
 $('auth').classList.remove('hidden');
+
 $('loginForm').reset();
+$('firstPasswordForm').reset();
+
+$('firstPasswordForm').classList.add('hidden');
+$('loginForm').classList.remove('hidden');
+
 clearMessage();
 });
 
